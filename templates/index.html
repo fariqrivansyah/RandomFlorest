@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Prediksi Penyakit Jantung</title>
+    <style>
+        body { font-family: Arial; max-width: 600px; margin: 40px auto; }
+        input { width: 100%; margin-bottom: 10px; padding: 6px; }
+        button { padding: 8px 20px; }
+    </style>
+</head>
+<body>
+    <h2>Form Prediksi Penyakit Jantung</h2>
+    <form method="POST" action="/predict">
+        Age: <input type="number" name="age" step="any" required><br>
+        Sex (1=Male,0=Female): <input type="number" name="sex" required><br>
+        cp: <input type="number" name="cp" required><br>
+        trestbps: <input type="number" name="trestbps" required><br>
+        chol: <input type="number" name="chol" required><br>
+        fbs: <input type="number" name="fbs" required><br>
+        restecg: <input type="number" name="restecg" required><br>
+        thalach: <input type="number" name="thalach" required><br>
+        exang: <input type="number" name="exang" required><br>
+        oldpeak: <input type="number" step="any" name="oldpeak" required><br>
+        slope: <input type="number" name="slope" required><br>
+        ca: <input type="number" name="ca" required><br>
+        thal: <input type="number" name="thal" required><br>
+        <button type="submit">Prediksi</button>
+    </form>
+
+    {% if result %}
+        <h3>Hasil Prediksi: {{ result }}</h3>
+        <p>Probabilitas positif: {{ proba }}</p>
+    {% endif %}
+</body>
+</html>
+
+
